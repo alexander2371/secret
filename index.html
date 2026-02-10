@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>¿Serás mi Valentín?</title>
+  <!-- Mobile responsive -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      height: 100vh;
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #ffdde1, #ee9ca7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      color: #fff;
+    }
+
+    .container {
+      text-align: center;
+      padding: 20px;
+      max-width: 480px;
+      width: 100%;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 0.5rem;
+      position: relative;
+      z-index: 2;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      padding: 12px 28px;
+      border-radius: 999px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+      min-width: 110px;
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #ff4b72, #ff6f91);
+      color: #fff;
+    }
+
+    #yesBtn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 10px 26px rgba(0,0,0,0.3);
+    }
+
+    #noBtn {
+      background: #ffffff;
+      color: #ff4b72;
+    }
+
+    #noBtn:hover {
+      background: #ffe5ec;
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 10px 26px rgba(0,0,0,0.3);
+    }
+
+    .message {
+      margin-top: 1.8rem;
+      font-size: 1.1rem;
+      line-height: 1.5;
+      text-shadow: 0 3px 10px rgba(0,0,0,0.35);
+    }
+
+    .message span.heart {
+      color: #ffebf0;
+      font-size: 1.4rem;
+    }
+
+    /* Mensaje para "No" muchas veces */
+    .noWarning {
+      margin-top: 1.5rem;
+      padding: 18px;
+      background: rgba(255,255,255,0.9);
+      color: #ff4b72;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      display: none;
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+
+    /* Heart-shaped balloon */
+    .balloon {
+      position: absolute;
+      width: 90px;
+      height: 90px;
+      background: #ff4b72;
+      transform: rotate(45deg);
+      border-radius: 16px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.35);
+      animation: floatBalloon 6s ease-in-out infinite;
+      top: 60%;
+      left: 10%;
+      z-index: 1;
+    }
+
+    .balloon::before,
+    .balloon::after {
+      content: "";
+      position: absolute;
+      width: 90px;
+      height: 90px;
+      background: #ff4b72;
+      border-radius: 50%;
+    }
+
+    .balloon::before {
+      top: -45px;
+      left: 0;
+    }
+
+    .balloon::after {
+      left: -45px;
+      top: 0;
+    }
+
+    .string {
+      position: absolute;
+      width: 2px;
+      height: 110px;
+      background: rgba(255,255,255,0.7);
+      top: 90px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-45deg);
+      transform-origin: top;
+    }
+
+    @keyframes floatBalloon {
+      0% { transform: translate(0, 0) rotate(45deg); }
+      25% { transform: translate(40vw, -10vh) rotate(45deg); }
+      50% { transform: translate(10vw, -25vh) rotate(45deg); }
+      75% { transform: translate(60vw, -12vh) rotate(45deg); }
+      100% { transform: translate(0, 0) rotate(45deg); }
+    }
+
+    /* Tiny floating hearts */
+    .tiny-heart {
+      position: fixed;
+      width: 16px;
+      height: 16px;
+      background-color: rgba(255,255,255,0.8);
+      transform: rotate(45deg);
+      opacity: 0.8;
+      animation: tinyFloat 7s linear infinite;
+      z-index: 0;
+    }
+
+    .tiny-heart::before,
+    .tiny-heart::after {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      background-color: rgba(255,255,255,0.8);
+      border-radius: 50%;
+    }
+
+    .tiny-heart::before { top: -8px; left: 0; }
+    .tiny-heart::after { left: -8px; top: 0; }
+
+    @keyframes tinyFloat {
+      0% { transform: translateY(100vh) rotate(45deg); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(-10vh) rotate(45deg); opacity: 0; }
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      h1 { font-size: 1.8rem; }
+      .balloon { width: 70px; height: 70px; }
+      .balloon::before,
+      .balloon::after { width: 70px; height: 70px; }
+      .string { height: 90px; }
+      button { width: 100%; max-width: 180px; }
+    }
+  </style>
+<link type="text/css" rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+  <!-- Floating heart balloon -->
+  <div class="balloon">
+    <div class="string"></div>
+  </div>
+
+  <div class="container">
+    <h1>¿Serás mi Valentín?</h1>
+
+    <div class="buttons">
+      <button id="yesBtn">¡Sí!</button>
+      <button id="noBtn">No</button>
+    </div>
+
+    <!-- Mensaje ROMÁNTICO nuevo (sin hora ni recogida) -->
+    <div class="message" id="yesMessage" style="display:none;">
+      ¡Lo sabía, mi amor! 💕<br>
+      Esa noche será solo nuestra... <br>
+      <strong>Tú y yo, creando recuerdos inolvidables juntos. 🌹✨</strong>
+    </div>
+
+    <!-- Mensaje para "No" muchas veces -->
+    <div class="noWarning" id="noWarning">
+      ¿En serio no quieres serlo? 😏 Piénsalo bien, te doy <strong>otra oportunidad</strong>... 
+      ¡No me hagas rogar, que ya estoy imaginando lo que te haré! ♥
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn  = document.getElementById("noBtn");
+    const yesMsg = document.getElementById("yesMessage");
+    const noWarning = document.getElementById("noWarning");
+
+    let moveCount = 0;
+    let warningShown = false;
+    const maxMoves = 8;
+
+    function moveNoButton() {
+      const rect = noBtn.getBoundingClientRect();
+      const btnWidth = rect.width;
+      const btnHeight = rect.height;
+
+      const padding = 10;
+      const maxX = window.innerWidth - btnWidth - padding;
+      const maxY = window.innerHeight - btnHeight - padding;
+
+      const newX = Math.random() * maxX;
+      const newY = Math.random() * maxY;
+
+      noBtn.style.position = "fixed";
+      noBtn.style.left = newX + "px";
+      noBtn.style.top = newY + "px";
+
+      moveCount++;
+      if (moveCount >= maxMoves && !warningShown) {
+        noWarning.style.display = "block";
+        warningShown = true;
+        setTimeout(() => {
+          noBtn.style.position = "relative";
+          noBtn.style.left = "auto";
+          noBtn.style.top = "auto";
+        }, 2000);
+      }
+    }
+
+    noBtn.addEventListener("mouseover", moveNoButton);
+    noBtn.addEventListener("click", function(e) {
+      e.preventDefault();
+      moveNoButton();
+    });
+
+    yesBtn.addEventListener("click", function() {
+      yesMsg.style.display = "block";
+      yesBtn.style.display = "none";
+      noBtn.style.display = "none";
+      noWarning.style.display = "none";
+    });
+
+    // Tiny floating hearts
+    function createTinyHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("tiny-heart");
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = 5 + Math.random() * 5 + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 10000);
+    }
+
+    setInterval(createTinyHeart, 800);
+  </script>
+<script type="text/javascript" src="js/script.js"></script>
+</body>
+</html>
